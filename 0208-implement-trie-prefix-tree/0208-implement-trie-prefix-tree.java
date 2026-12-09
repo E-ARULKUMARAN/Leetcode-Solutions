@@ -24,10 +24,11 @@ class Trie {
         TrieNode n=root;
         for(char c:word.toCharArray()){
             int i=c-'a';
-            n=n.children[i];
-            if(n==null){
+            
+            if(n.children[i]==null){
                 return false;
             }
+            n=n.children[i];
         }
         return n.isEnd;
     }
@@ -36,10 +37,10 @@ class Trie {
         TrieNode n=root;
         for(char c:prefix.toCharArray()){
             int i=c-'a';
-            n=n.children[i];
-            if(n==null){
+            if(n.children[i]==null){
                 return false;
             }
+            n=n.children[i];
         }
         return true;
     }
