@@ -30,16 +30,6 @@ class Solution {
         List<Integer> order2 = new ArrayList<>();
         inOrder(root1, order1);
         inOrder(root2, order2);
-        int n = order1.size();
-        int m = order2.size();
-        if (n != m) {
-            return false;
-        }
-        for (int i = 0; i < n; i++) {
-            if (!order1.get(i).equals(order2.get(i))) {
-                return false;
-            }
-        }
-        return true;
+        return order1.equals(order2);
     }
 }
